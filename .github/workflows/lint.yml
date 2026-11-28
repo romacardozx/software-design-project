@@ -1,0 +1,40 @@
+name: Lint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+
+    - uses: actions/setup-java@v5
+      with:
+        distribution: temurin
+        java-version: '25'
+        cache: maven
+
+    - name: Checkstyle, PMD and SpotBugs
+      run: mvn --batch-mode compile checkstyle:check pmd:check spotbugs:check
+
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+
+    # Formato (google-java-format AOSP, YAML, JSON, whitespace). Los hooks de Maven se
+    # saltean porque ya corrieron en el paso anterior.
+    - name: Formatting (pre-commit)
+      uses: pre-commit/action@v3.0.1
+      env:
+        SKIP: checkstyle,pmd,spotbugs

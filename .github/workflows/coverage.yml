@@ -1,0 +1,65 @@
+name: Coverage
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  coverage:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+
+    - uses: actions/setup-java@v5
+      with:
+        distribution: temurin
+        java-version: '25'
+        cache: maven
+
+    # `verify` corre los tests con el agente de JaCoCo, genera el reporte y falla si
+    # service/model no llegan al minimo de cobertura definido en el pom.xml.
+    - name: Run tests with coverage check
+      run: mvn --batch-mode verify
+
+    - name: Coverage summary
+      if: always()
+      run: |
+        csv=target/site/jacoco/jacoco.csv
+        if [ ! -f "$csv" ]; then
+          echo "No se genero el reporte de cobertura." >> "$GITHUB_STEP_SUMMARY"
+          exit 0
+        fi
+        {
+          echo "## Cobertura de líneas"
+          echo ""
+          echo "| Paquete | Cubiertas | Total | % |"
+          echo "|---|---|---|---|"
+          awk -F, 'NR > 1 { missed[$2] += $8; covered[$2] += $9 }
+            END {
+              for (p in covered) {
+                total = missed[p] + covered[p]
+                pct = total ? 100 * covered[p] / total : 0
+                printf "| %s | %d | %d | %.1f%% |\n", p, covered[p], total, pct
+                tm += missed[p]; tc += covered[p]
+              }
+              t = tm + tc
+              printf "| **Total** | %d | %d | %.1f%% |\n", tc, t, t ? 100 * tc / t : 0
+            }' "$csv"
+        } >> "$GITHUB_STEP_SUMMARY"
+
+    - name: Upload coverage report
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: jacoco-report
+        path: target/site/jacoco/
+        if-no-files-found: warn
