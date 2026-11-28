@@ -239,3 +239,6 @@ buildNumber.properties
 # End of https://www.toptal.com/developers/gitignore/api/maven,java,eclipse,intellij+iml,visualstudiocode,web
 
 .idea
+
+# Vault personal de Obsidian (borradores). Lo final se publica en docs/.
+/Obsidian-docs/

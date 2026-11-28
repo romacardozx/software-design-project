@@ -63,6 +63,8 @@ Postgres, servicios externos de OCR/etiquetado, carga batch desde CSV.
   - `test.md`: secuencia de uso para probar todo el sistema de punta a punta.
 - Diagramas en Mermaid dentro de los `.md` (versionables y revisables en los PR).
 - El repo debe ser público o tener a los docentes agregados.
+- `Obsidian-docs/` es un espacio personal de borradores, ignorado por git: nada del repo lo
+  referencia. Lo que se acuerda ahí se publica, en versión final y corta, en `docs/`.
 
 ## Flujo de trabajo
 
