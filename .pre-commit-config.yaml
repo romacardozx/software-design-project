@@ -27,19 +27,19 @@ repos:
   hooks:
   - id: checkstyle
     name: Checkstyle
-    entry: mvn checkstyle:check
+    entry: ./scripts/mvnw-jdk25.sh checkstyle:check
     language: system
     types: [java]
     pass_filenames: false
   - id: pmd
     name: PMD
-    entry: mvn pmd:check
+    entry: ./scripts/mvnw-jdk25.sh pmd:check
     language: system
     types: [java]
     pass_filenames: false
   - id: spotbugs
     name: SpotBugs
-    entry: mvn spotbugs:check
+    entry: ./scripts/mvnw-jdk25.sh compile spotbugs:check
     language: system
     types: [java]
     pass_filenames: false

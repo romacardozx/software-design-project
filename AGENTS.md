@@ -63,6 +63,8 @@ Postgres, servicios externos de OCR/etiquetado, carga batch desde CSV.
   - `test.md`: secuencia de uso para probar todo el sistema de punta a punta.
 - Diagramas en Mermaid dentro de los `.md` (versionables y revisables en los PR).
 - El repo debe ser público o tener a los docentes agregados.
+- `Obsidian-docs/` es un espacio personal de borradores, ignorado por git: nada del repo lo
+  referencia. Lo que se acuerda ahí se publica, en versión final y corta, en `docs/`.
 
 ## Flujo de trabajo
 
@@ -189,10 +191,13 @@ Patrón para poder tener datos de prueba sin depender de la base real:
 
 - `application.properties`: solo `spring.application.name` y `spring.profiles.active`.
 - Un `application-<profile>.properties` por entorno (`local`, `prod`), con la config de
-  datasource/H2/JPA de ese entorno. `local` usa H2 con `create-drop` y consola habilitada;
-  `prod` usa `update` y consola deshabilitada.
-- Datos de prueba vía `data.sql` (`spring.sql.init.mode=always` +
-  `spring.jpa.defer-datasource-initialization=true` en `local`) cuando haga falta semilla.
+  datasource/JPA/Flyway de ese entorno. `local` usa H2 en memoria con consola habilitada y carga
+  migraciones + seed (`db/migration`, `db/seed`); `prod` usa PostgreSQL vía variables de entorno,
+  consola deshabilitada y solo `db/migration` por defecto (en Docker Compose se puede incluir
+  `db/seed` vía `SPRING_FLYWAY_LOCATIONS`).
+- El esquema se versiona con **Flyway** (`src/main/resources/db/migration/V*__*.sql`) y Hibernate
+  corre en modo `ddl-auto=validate` para asegurar que entidades y migraciones coincidan. Los datos
+  semilla viven en `src/main/resources/db/seed/`.
 - El bot de Telegram toma su token de una variable de entorno y debe poder desactivarse (ej. por
   property) para que los tests y el smoke test no dependan de Telegram.
 
