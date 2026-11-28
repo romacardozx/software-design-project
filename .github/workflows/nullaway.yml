@@ -1,0 +1,31 @@
+name: NullAway
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  nullaway:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+
+    - uses: actions/setup-java@v5
+      with:
+        distribution: temurin
+        java-version: '25'
+        cache: maven
+
+    # Compila el codigo de produccion con Error Prone + NullAway (perfil `nullaway` del pom.xml).
+    # Falla si se puede desreferenciar un valor posiblemente null sin chequear.
+    - name: Null-safety analysis
+      run: mvn --batch-mode -Pnullaway compile
