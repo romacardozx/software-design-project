@@ -60,7 +60,7 @@ Los comandos habituales están en el [`Makefile`](Makefile) (`make help` lista t
 
 ## CI (GitHub Actions)
 
-En cada PR y push a `main` corren cuatro workflows independientes en `.github/workflows/`:
+En cada PR y push a `main` o `develop` corren cuatro workflows independientes en `.github/workflows/`:
 
 - **Test** (`test.yml`): corre `mvn test`.
 - **Coverage** (`coverage.yml`): corre `mvn verify` (exige ≥ 60% de líneas en `service` y `model`), publica el resumen en el job y sube el reporte HTML de JaCoCo como artifact.

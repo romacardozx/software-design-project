@@ -79,12 +79,14 @@ Las tareas viven en [`Backlog.md`](Backlog.md) (o el tablero del grupo), con res
 
 ### Git
 
-- `main` siempre verde (GitHub Actions corre `test`, `coverage`, `lint` y `nullaway` en cada PR y
-  push a `main`).
+- `main` y `develop` siempre verdes (GitHub Actions corre `test`, `coverage`, `lint` y
+  `nullaway` en cada PR y push a `main` o `develop`).
 - Una rama por tarea: `feature/<descripcion-corta>`, `fix/<...>`, `docs/<...>`.
 - Commits con [Conventional Commits](https://www.conventionalcommits.org/):
   `feat:`, `fix:`, `test:`, `docs:`, `refactor:`, `chore:`.
-- Merge a `main` vía Pull Request con **al menos una revisión** de otro integrante.
+- Flujo: `feature/*` → PR → `develop` (integración) → PR → `main` (release). Nada de pushes
+  directos a `develop` ni a `main`.
+- Merge vía Pull Request con **al menos una revisión** de otro integrante.
 - Cada uno commitea con su propio usuario (la autoría cuenta para la nota). Si se trabaja en
   pareja, usar `Co-authored-by:`.
 
