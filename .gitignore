@@ -242,3 +242,6 @@ buildNumber.properties
 
 # Vault personal de Obsidian (borradores). Lo final se publica en docs/.
 /Obsidian-docs/
+
+# Variables de entorno locales (secretos, token del bot)
+.env
