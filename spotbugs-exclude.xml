@@ -10,4 +10,15 @@
     <Package name="ar.edu.unsam.ddso.tp.model" />
     <Bug pattern="EI_EXPOSE_REP,EI_EXPOSE_REP2" />
   </Match>
+  <!--
+    Spring constructor injection stores singleton @Service beans inside presentation components
+    (`controller`, `telegram`); defensively copying Spring-managed services is neither possible nor desirable.
+  -->
+  <Match>
+    <Or>
+      <Package name="ar.edu.unsam.ddso.tp.controller" />
+      <Package name="ar.edu.unsam.ddso.tp.telegram" />
+    </Or>
+    <Bug pattern="EI_EXPOSE_REP2" />
+  </Match>
 </FindBugsFilter>

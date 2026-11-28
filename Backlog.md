@@ -32,12 +32,12 @@ Tags y Piezas/Digitalizaciones se pueden hacer **en paralelo**.
 
 | # | Tarea | Responsable | Estado |
 |---|---|---|---|
-| 0.1 | Completar `README.md`: nombre del grupo e integrantes (nombre + usuario de GitHub). | | [ ] |
+| 0.1 | Completar `README.md`: nombre del grupo e integrantes (nombre + usuario de GitHub). | | [~] |
 | 0.2 | Cada integrante: JDK 25 + `~/.m2/toolchains.xml` + `pre-commit install`; `make doctor && make test` en verde. | Todos | [ ] |
-| 0.3 | Proteger `main` en GitHub (PR obligatorio + 1 review) y agregar a los docentes si el repo es privado. | | [ ] |
-| 0.4 | **Modelo de dominio**: acordar atributos y relaciones de `Piece`, `Digitization`, `Tag` (ver decisiones abiertas). Diagrama de clases + diagrama de DB en `docs/`. | Todos (discusión) | [ ] |
-| 0.5 | Completar `ARCHITECTURE.md`: descripción, actores, alcance, C4 nivel 1 y 2. | | [ ] |
-| 0.6 | Base técnica: estructura de paquetes, `GlobalExceptionHandler`, excepción base de "no encontrado", esqueleto de `docs/api.md` y `docs/test.md`. | | [ ] |
+| 0.3 | Proteger `main` en GitHub (PR obligatorio + 1 review) y agregar a los docentes si el repo es privado. | | [x] |
+| 0.4 | **Modelo de dominio**: acordar atributos y relaciones de `Piece`, `Digitization`, `Tag` (ver decisiones abiertas). Diagrama de clases + diagrama de DB en `docs/`. | Todos (discusión) | [x] |
+| 0.5 | Completar `ARCHITECTURE.md`: descripción, actores, alcance, C4 nivel 1 y 2. | | [x] |
+| 0.6 | Base técnica: estructura de paquetes, `GlobalExceptionHandler`, excepción base de "no encontrado", Docker + PostgreSQL, esqueleto de `docs/api.md` y `docs/test.md`. | | [x] |
 
 ## P1 — Funcionalidad obligatoria
 
@@ -46,22 +46,22 @@ Cada feature incluye: entidad, repositorio (JPA + en memoria), service, controll
 
 | # | Tarea | Responsable | Estado |
 |---|---|---|---|
-| 1.1 | **Catálogo de tags** (admin): crear, listar, renombrar y dar de baja. Nombre único. | | [ ] |
-| 1.2 | **Piezas**: crear, obtener por id, listar. | | [ ] |
-| 1.3 | **Digitalizaciones**: agregar a una pieza (URL válida + descripción), listar las de una pieza. | | [ ] |
-| 1.4 | **Catalogación**: asociar/desasociar tags a una digitalización. Solo tags existentes y activos en el catálogo. | | [ ] |
-| 1.5 | **Búsqueda de piezas**: filtros opcionales por rango de fechas, nombre, descripción y tags; resultado **paginado**; índices en DB. Spec con la estrategia de filtros. | | [ ] |
-| 1.6 | **Bot de Telegram**: comando de búsqueda que llama al service de búsqueda y muestra resultados (con paginado). Token por variable de entorno; desactivable por property. | | [ ] |
-| 1.7 | `data.sql` con datos semilla (tags, piezas, digitalizaciones) para el perfil `local`. | | [ ] |
+| 1.1 | **Catálogo de tags** (admin): crear, listar, renombrar y dar de baja. Nombre único. | | [x] |
+| 1.2 | **Piezas**: crear, obtener por id, listar. | | [x] |
+| 1.3 | **Digitalizaciones**: agregar a una pieza (URL válida + descripción), listar las de una pieza. | | [x] |
+| 1.4 | **Catalogación**: asociar/desasociar tags a una digitalización. Solo tags existentes y activos en el catálogo. | | [x] |
+| 1.5 | **Búsqueda de piezas**: filtros opcionales por rango de fechas, nombre, descripción y tags; resultado **paginado**; índices en DB. Spec con la estrategia de filtros. | | [x] |
+| 1.6 | **Bot de Telegram**: comando de búsqueda que llama al service de búsqueda y muestra resultados (con paginado). Token por variable de entorno; desactivable por property. | | [x] |
+| 1.7 | Migraciones iniciales (Flyway `V1`) y datos semilla (`db/seed/V2`) para `local` y Docker. | | [x] |
 
 ## P2 — Entregables de documentación y calidad
 
 | # | Tarea | Responsable | Estado |
 |---|---|---|---|
-| 2.1 | `docs/api.md` completo: endpoints, request/response, códigos de error. | | [ ] |
-| 2.2 | `docs/test.md`: recorrido de punta a punta (crear tag → pieza → digitalización → taguear → buscar por API y por bot), con comandos `curl`. | | [ ] |
-| 2.3 | Diagramas de secuencia de los flujos principales (alta de digitalización, catalogación, búsqueda, bot) **marcando la capa** de cada clase. | | [ ] |
-| 2.4 | Revisar que los diagramas de clases y DB coincidan con el código final. | | [ ] |
+| 2.1 | `docs/api.md` completo: endpoints, request/response, códigos de error. | | [x] |
+| 2.2 | `docs/test.md`: recorrido de punta a punta (crear tag → pieza → digitalización → taguear → buscar por API y por bot), con comandos `curl`. | | [x] |
+| 2.3 | Diagramas de secuencia de los flujos principales (alta de digitalización, catalogación, búsqueda, bot) **marcando la capa** de cada clase. | | [x] |
+| 2.4 | Revisar que los diagramas de clases y DB coincidan con el código final. | | [x] |
 | 2.5 | Ensayo de evaluación: cada integrante explica su test de service y un flujo que no escribió. | Todos | [ ] |
 
 ## P3 — Extras (opcionales)

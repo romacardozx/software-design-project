@@ -1,0 +1,8 @@
+.git
+.github
+.idea
+.env
+target
+docs
+Obsidian-docs
+*.md
