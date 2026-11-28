@@ -8,7 +8,7 @@ RUNNER  := ./scripts/run-step.sh
 
 .DEFAULT_GOAL := help
 .PHONY: help run run-prod build package clean test coverage lint nullaway check format \
-        docker-up docker-down docker-db docker-logs docker-clean doctor
+        docker-up docker-down docker-db docker-logs docker-clean setup doctor
 
 ##@ Aplicación
 
@@ -47,7 +47,7 @@ check: ## Corre toda la suite de CI en local (coverage + lint + nullaway)
 	@$(MAKE) --no-print-directory nullaway
 
 format: ## Formatea y valida archivos con pre-commit
-	@pre-commit run --all-files
+	@bash -c 'source ./scripts/common.sh && use_toolchain_jdk25_if_needed && pre-commit run --all-files'
 
 ##@ Docker y Base de Datos
 
@@ -67,6 +67,9 @@ docker-clean: ## Baja los contenedores y borra el volumen de datos de PostgreSQL
 	@docker compose down -v
 
 ##@ Entorno
+
+setup: ## Configura JDK 25/toolchains, pre-commit, .env y dependencias Maven
+	@./scripts/setup.sh
 
 doctor: ## Verifica Java, toolchain 25 de Maven, Docker y pre-commit
 	@./scripts/doctor.sh

@@ -41,6 +41,7 @@ src/test/java/ar/edu/unsam/ddso/tp/
   Ejemplos de `jdkHome`: `/usr/lib/jvm/java-25-openjdk-amd64` (apt) o
   `/home/linuxbrew/.linuxbrew/opt/openjdk@25/libexec` (Homebrew en Linux).
 
+- `make setup` automatiza la configuración inicial (detecta/configura JDK 25 en `~/.m2/toolchains.xml`, instala `pre-commit` + el git hook, crea `.env` desde `.env.example` y descarga las dependencias de Maven).
 - `make doctor` verifica la versión de Java y que el toolchain esté declarado.
 
 ## Comandos
@@ -65,6 +66,7 @@ Los comandos habituales están en el [`Makefile`](Makefile) agrupados por catego
 | `make package` | Genera el jar en `target/` |
 | `make format` | `pre-commit run --all-files` |
 | `make clean` | Borra `target/` |
+| `make setup` | Configura JDK 25/toolchains, `pre-commit`, `.env` y dependencias de Maven |
 | `make doctor` | Verifica Java, toolchain 25, Docker y `pre-commit` |
 
 ## Base de datos y migraciones (Flyway)

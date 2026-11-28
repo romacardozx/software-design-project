@@ -6,9 +6,11 @@ import ar.edu.unsam.ddso.tp.exception.ResourceNotFoundException;
 import ar.edu.unsam.ddso.tp.model.Tag;
 import ar.edu.unsam.ddso.tp.model.exceptions.DuplicateTagNameException;
 import ar.edu.unsam.ddso.tp.repository.TagRepository;
-import java.util.List;
+
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 
 @Service
 public class TagService {

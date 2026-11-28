@@ -1,8 +1,9 @@
 package ar.edu.unsam.ddso.tp.dto;
 
+import org.jspecify.annotations.Nullable;
+
 import java.time.LocalDate;
 import java.util.List;
-import org.jspecify.annotations.Nullable;
 
 public record PieceSearchCriteriaDTO(
         @Nullable String name,

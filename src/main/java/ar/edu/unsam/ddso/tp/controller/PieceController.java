@@ -8,9 +8,9 @@ import ar.edu.unsam.ddso.tp.dto.PieceResponseDTO;
 import ar.edu.unsam.ddso.tp.dto.PieceSearchCriteriaDTO;
 import ar.edu.unsam.ddso.tp.service.PieceSearchService;
 import ar.edu.unsam.ddso.tp.service.PieceService;
+
 import jakarta.validation.Valid;
-import java.time.LocalDate;
-import java.util.List;
+
 import org.jspecify.annotations.Nullable;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
@@ -23,6 +23,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
+
+import java.time.LocalDate;
+import java.util.List;
 
 @RestController
 @RequestMapping("/pieces")
@@ -40,10 +43,10 @@ public class PieceController {
     public PageResponseDTO<PieceResponseDTO> search(
             @RequestParam(required = false) @Nullable String name,
             @RequestParam(required = false) @Nullable String description,
-            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) @Nullable
-                    LocalDate fromDate,
-            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) @Nullable
-                    LocalDate toDate,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+                    @Nullable LocalDate fromDate,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+                    @Nullable LocalDate toDate,
             @RequestParam(required = false) @Nullable List<String> tags,
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "20") int size) {
@@ -78,8 +81,7 @@ public class PieceController {
 
     @DeleteMapping("/{pieceId}/digitizations/{digitizationId}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void removeDigitization(
-            @PathVariable Long pieceId, @PathVariable Long digitizationId) {
+    public void removeDigitization(@PathVariable Long pieceId, @PathVariable Long digitizationId) {
         pieceService.removeDigitization(pieceId, digitizationId);
     }
 

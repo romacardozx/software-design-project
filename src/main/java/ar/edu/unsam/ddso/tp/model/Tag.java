@@ -1,20 +1,24 @@
 package ar.edu.unsam.ddso.tp.model;
 
 import ar.edu.unsam.ddso.tp.model.exceptions.DomainException;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
-import java.time.Instant;
-import java.util.Locale;
-import java.util.Objects;
+
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+
 import org.jspecify.annotations.Nullable;
+
+import java.time.Instant;
+import java.util.Locale;
+import java.util.Objects;
 
 @Entity
 @Table(name = "tags")
@@ -50,7 +54,8 @@ public class Tag extends AuditableEntity {
             throw new DomainException("Tag name must not be blank");
         }
         if (normalized.length() > MAX_NAME_LENGTH) {
-            throw new DomainException("Tag name must not exceed " + MAX_NAME_LENGTH + " characters");
+            throw new DomainException(
+                    "Tag name must not exceed " + MAX_NAME_LENGTH + " characters");
         }
         return normalized;
     }

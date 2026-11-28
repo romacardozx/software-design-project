@@ -14,15 +14,17 @@ import ar.edu.unsam.ddso.tp.dto.PieceSearchCriteriaDTO;
 import ar.edu.unsam.ddso.tp.dto.TagResponseDTO;
 import ar.edu.unsam.ddso.tp.service.PieceSearchService;
 import ar.edu.unsam.ddso.tp.service.TagService;
-import java.time.Instant;
-import java.time.LocalDate;
-import java.util.List;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+
+import java.time.Instant;
+import java.time.LocalDate;
+import java.util.List;
 
 @ExtendWith(MockitoExtension.class)
 class TelegramBotServiceTest {
@@ -89,7 +91,8 @@ class TelegramBotServiceTest {
         // When
         String reply =
                 botService.handleMessage(
-                        "/buscar marcha tag:fotografia,audio desde:1980-01-01 hasta:1985-12-31 pag:2");
+                        "/buscar marcha tag:fotografia,audio desde:1980-01-01 hasta:1985-12-31"
+                                + " pag:2");
 
         // Then
         ArgumentCaptor<PieceSearchCriteriaDTO> captor =

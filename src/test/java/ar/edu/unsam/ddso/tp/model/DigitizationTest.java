@@ -6,8 +6,10 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import ar.edu.unsam.ddso.tp.model.exceptions.DomainException;
 import ar.edu.unsam.ddso.tp.model.exceptions.InactiveTagException;
-import java.time.LocalDate;
+
 import org.junit.jupiter.api.Test;
+
+import java.time.LocalDate;
 
 class DigitizationTest {
 
@@ -18,7 +20,8 @@ class DigitizationTest {
 
         // When
         Digitization digitization =
-                Digitization.create(piece, "  https://example.org/audio.mp3  ", "  Audio completo ");
+                Digitization.create(
+                        piece, "  https://example.org/audio.mp3  ", "  Audio completo ");
 
         // Then
         assertEquals("https://example.org/audio.mp3", digitization.getUrl());

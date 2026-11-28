@@ -7,10 +7,12 @@ import ar.edu.unsam.ddso.tp.dto.TagResponseDTO;
 import ar.edu.unsam.ddso.tp.model.Digitization;
 import ar.edu.unsam.ddso.tp.model.Piece;
 import ar.edu.unsam.ddso.tp.model.Tag;
-import java.util.Comparator;
-import java.util.List;
+
 import org.jspecify.annotations.Nullable;
 import org.springframework.data.domain.Page;
+
+import java.util.Comparator;
+import java.util.List;
 
 final class DtoMapper {
 

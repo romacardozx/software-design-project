@@ -1,11 +1,12 @@
 package ar.edu.unsam.ddso.tp.telegram;
 
-import java.util.List;
-import java.util.concurrent.atomic.AtomicLong;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.scheduling.annotation.Scheduled;
+
+import java.util.List;
+import java.util.concurrent.atomic.AtomicLong;
 
 @Configuration
 @EnableScheduling

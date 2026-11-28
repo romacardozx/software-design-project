@@ -7,6 +7,7 @@ import ar.edu.unsam.ddso.tp.model.Piece;
 import ar.edu.unsam.ddso.tp.model.exceptions.DomainException;
 import ar.edu.unsam.ddso.tp.repository.PieceRepository;
 import ar.edu.unsam.ddso.tp.repository.PieceSpecifications;
+
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -36,9 +37,7 @@ public class PieceSearchService {
 
         Pageable pageable =
                 PageRequest.of(
-                        page,
-                        size,
-                        Sort.by(Sort.Order.desc("pieceDate"), Sort.Order.desc("id")));
+                        page, size, Sort.by(Sort.Order.desc("pieceDate"), Sort.Order.desc("id")));
         Page<Piece> result =
                 pieceRepository.findAll(PieceSpecifications.withFilters(criteria), pageable);
         return DtoMapper.toPiecePageResponse(result);

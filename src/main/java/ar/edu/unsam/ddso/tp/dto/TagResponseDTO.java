@@ -1,7 +1,8 @@
 package ar.edu.unsam.ddso.tp.dto;
 
-import java.time.Instant;
 import org.jspecify.annotations.Nullable;
+
+import java.time.Instant;
 
 public record TagResponseDTO(
         Long id,

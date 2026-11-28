@@ -12,8 +12,7 @@ import ar.edu.unsam.ddso.tp.dto.PieceSearchCriteriaDTO;
 import ar.edu.unsam.ddso.tp.model.Piece;
 import ar.edu.unsam.ddso.tp.model.exceptions.DomainException;
 import ar.edu.unsam.ddso.tp.repository.PieceRepository;
-import java.time.LocalDate;
-import java.util.List;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -25,6 +24,9 @@ import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
+
+import java.time.LocalDate;
+import java.util.List;
 
 @ExtendWith(MockitoExtension.class)
 class PieceSearchServiceTest {
@@ -89,11 +91,7 @@ class PieceSearchServiceTest {
         // Given
         PieceSearchCriteriaDTO inverted =
                 new PieceSearchCriteriaDTO(
-                        null,
-                        null,
-                        LocalDate.of(1990, 1, 1),
-                        LocalDate.of(1980, 1, 1),
-                        List.of());
+                        null, null, LocalDate.of(1990, 1, 1), LocalDate.of(1980, 1, 1), List.of());
 
         // When & Then
         assertThrows(DomainException.class, () -> searchService.search(inverted, 0, 10));

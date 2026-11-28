@@ -2,6 +2,7 @@ package ar.edu.unsam.ddso.tp.model;
 
 import ar.edu.unsam.ddso.tp.model.exceptions.DomainException;
 import ar.edu.unsam.ddso.tp.model.exceptions.DuplicateDigitizationUrlException;
+
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -12,14 +13,17 @@ import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.OrderBy;
 import jakarta.persistence.Table;
-import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.List;
+
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+
 import org.jspecify.annotations.Nullable;
+
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "pieces")
@@ -86,9 +90,7 @@ public class Piece extends AuditableEntity {
         }
         if (trimmed.length() > MAX_DESCRIPTION_LENGTH) {
             throw new DomainException(
-                    "Piece description must not exceed "
-                            + MAX_DESCRIPTION_LENGTH
-                            + " characters");
+                    "Piece description must not exceed " + MAX_DESCRIPTION_LENGTH + " characters");
         }
         return trimmed;
     }

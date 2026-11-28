@@ -8,6 +8,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import ar.edu.unsam.ddso.tp.model.exceptions.DomainException;
+
 import org.junit.jupiter.api.Test;
 
 class TagTest {

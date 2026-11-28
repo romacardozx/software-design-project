@@ -8,14 +8,16 @@ import ar.edu.unsam.ddso.tp.dto.TagResponseDTO;
 import ar.edu.unsam.ddso.tp.model.exceptions.DomainException;
 import ar.edu.unsam.ddso.tp.service.PieceSearchService;
 import ar.edu.unsam.ddso.tp.service.TagService;
+
+import org.jspecify.annotations.Nullable;
+import org.springframework.stereotype.Service;
+
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.stream.Collectors;
-import org.jspecify.annotations.Nullable;
-import org.springframework.stereotype.Service;
 
 @Service
 public class TelegramBotService {
@@ -196,15 +198,16 @@ public class TelegramBotService {
 
     private String helpText() {
         return """
-                Archivo Digital - Bot de busqueda
+        Archivo Digital - Bot de busqueda
 
-                Comandos:
-                /buscar <texto> [tag:a,b] [desc:texto] [desde:AAAA-MM-DD] [hasta:AAAA-MM-DD] [pag:N]
-                /tags - Lista los tags activos del catalogo
-                /help - Muestra esta ayuda
+        Comandos:
+        /buscar <texto> [tag:a,b] [desc:texto] [desde:AAAA-MM-DD] [hasta:AAAA-MM-DD] [pag:N]
+        /tags - Lista los tags activos del catalogo
+        /help - Muestra esta ayuda
 
-                Ejemplo:
-                /buscar marcha tag:fotografia,audio desde:1980-01-01""";
+        Ejemplo:
+        /buscar marcha tag:fotografia,audio desde:1980-01-01\
+        """;
     }
 
     private record ParsedQuery(PieceSearchCriteriaDTO criteria, int page) {}
