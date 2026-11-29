@@ -13,7 +13,7 @@ RUNNER  := ./scripts/run-step.sh
 ##@ Aplicación
 
 run: ## Levanta la app en local (H2 + Flyway + seed; ej: make run PROFILE=prod)
-	@$(MVN) spring-boot:run -Dspring-boot.run.profiles=$(PROFILE)
+	@./scripts/mvnw-jdk25.sh spring-boot:run -Dspring-boot.run.profiles=$(PROFILE)
 
 run-prod: ## Levanta la app con perfil prod (requiere PostgreSQL activo)
 	@$(MAKE) --no-print-directory run PROFILE=prod
