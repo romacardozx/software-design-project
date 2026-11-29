@@ -1,0 +1,27 @@
+{
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "vscjava.vscode-java-pack"
+            ]
+        }
+    },
+    "features": {
+        "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {},
+        "ghcr.io/devcontainers/features/java:1": {
+            "installMaven": false,
+            "jdkDistro": "tem",
+            "version": "25"
+        },
+        "ghcr.io/devcontainers/features/python:1": {
+            "version": "3.12"
+        }
+    },
+    "forwardPorts": [
+        8080,
+        5432
+    ],
+    "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+    "name": "Archivo Digital (Java 25)",
+    "postCreateCommand": "make setup"
+}
