@@ -9,7 +9,7 @@ import org.springframework.boot.context.properties.EnableConfigurationProperties
 @SpringBootApplication
 @EnableConfigurationProperties(TelegramBotProperties.class)
 public class TpApplication {
-
+    //hello world
     public static void main(String[] args) {
         SpringApplication.run(TpApplication.class, args);
     }
