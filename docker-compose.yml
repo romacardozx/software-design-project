@@ -1,0 +1,38 @@
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-archivo_digital}
+      POSTGRES_USER: ${POSTGRES_USER:-archivo}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-archivo}
+    ports:
+    - ${POSTGRES_PORT:-5432}:5432
+    volumes:
+    - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U ${POSTGRES_USER:-archivo} -d ${POSTGRES_DB:-archivo_digital}']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+    - ${APP_PORT:-8080}:8080
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/${POSTGRES_DB:-archivo_digital}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-archivo}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-archivo}
+      SPRING_FLYWAY_LOCATIONS: ${SPRING_FLYWAY_LOCATIONS:-classpath:db/migration,classpath:db/seed}
+      TELEGRAM_BOT_ENABLED: ${TELEGRAM_BOT_ENABLED:-false}
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+
+volumes:
+  postgres_data:
