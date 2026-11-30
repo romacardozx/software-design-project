@@ -25,6 +25,9 @@ jobs:
         java-version: '25'
         cache: maven
 
+    - name: Clean stale Maven negative cache
+      run: find ~/.m2/repository -name '*.lastUpdated' -delete 2>/dev/null || true
+
     # Compila el codigo de produccion con Error Prone + NullAway (perfil `nullaway` del pom.xml).
     # Falla si se puede desreferenciar un valor posiblemente null sin chequear.
     - name: Null-safety analysis
