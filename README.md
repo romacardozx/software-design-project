@@ -145,7 +145,7 @@ Docker + PostgreSQL 17 en el plan gratuito:
    cargar `TELEGRAM_BOT_TOKEN` en las variables de entorno del servicio (o pasar `TELEGRAM_BOT_ENABLED=false`
    si se desea desactivar).
    *(Nota del plan Free: el servicio se duerme tras 15 min sin tráfico HTTP y pausa el polling del
-   bot hasta el próximo request; pegarle a `GET /tags` lo despierta en ~30–50 s).*
+   bot hasta el próximo request; pegarle a `GET /health` lo despierta en ~30–50 s).*
 
 ## CI (GitHub Actions)
 

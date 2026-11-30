@@ -53,6 +53,14 @@ En errores de validación de entrada (`@Valid`), se incluye además el arreglo `
 
 ---
 
+## Salud del servicio
+
+### `GET /health`
+Verifica que la aplicación esté levantada (usado como `healthCheckPath` en despliegues).
+- **200 OK:** `{"status": "UP"}`
+
+---
+
 ## Catálogo de tags (Catalogación / Admin)
 
 ### `GET /tags`
