@@ -20,6 +20,13 @@ public final class TelegramRestGateway implements TelegramGateway {
     private static final Logger LOGGER = LoggerFactory.getLogger(TelegramRestGateway.class);
     private static final ParameterizedTypeReference<Map<String, Object>> MAP_TYPE =
             new ParameterizedTypeReference<>() {};
+    private static final int MAX_MESSAGE_LENGTH = 4096;
+    private static final String TRUNCATED_SUFFIX = "\n\n... (mensaje truncado)";
+    private static final List<Map<String, String>> BOT_COMMANDS =
+            List.of(
+                    Map.of("command", "buscar", "description", "Buscar piezas del archivo"),
+                    Map.of("command", "tags", "description", "Listar tags activos del catalogo"),
+                    Map.of("command", "help", "description", "Mostrar ayuda y ejemplos"));
 
     private final RestClient restClient;
 
@@ -30,6 +37,7 @@ public final class TelegramRestGateway implements TelegramGateway {
         }
         String baseUrl = properties.apiBaseUrl() + "/bot" + properties.token();
         this.restClient = RestClient.builder().baseUrl(baseUrl).build();
+        LOGGER.info("Telegram REST gateway configured (apiBaseUrl={})", properties.apiBaseUrl());
     }
 
     @Override
@@ -56,16 +64,39 @@ public final class TelegramRestGateway implements TelegramGateway {
 
     @Override
     public void sendText(long chatId, String text) {
+        String safeText = truncateMessage(text);
         try {
             restClient
                     .post()
                     .uri("/sendMessage")
-                    .body(Map.of("chat_id", chatId, "text", text))
+                    .body(Map.of("chat_id", chatId, "text", safeText))
                     .retrieve()
                     .toBodilessEntity();
         } catch (RestClientException ex) {
             LOGGER.warn("Failed to send Telegram reply to chat {}: {}", chatId, ex.getMessage());
         }
+    }
+
+    @Override
+    public void registerCommands() {
+        try {
+            restClient
+                    .post()
+                    .uri("/setMyCommands")
+                    .body(Map.of("commands", BOT_COMMANDS))
+                    .retrieve()
+                    .toBodilessEntity();
+            LOGGER.info("Registered Telegram bot commands menu");
+        } catch (RestClientException ex) {
+            LOGGER.warn("Failed to register Telegram bot commands: {}", ex.getMessage());
+        }
+    }
+
+    private String truncateMessage(String text) {
+        if (text.length() <= MAX_MESSAGE_LENGTH) {
+            return text;
+        }
+        return text.substring(0, MAX_MESSAGE_LENGTH - TRUNCATED_SUFFIX.length()) + TRUNCATED_SUFFIX;
     }
 
     private List<TelegramIncomingMessage> extractMessages(@Nullable Map<String, Object> body) {

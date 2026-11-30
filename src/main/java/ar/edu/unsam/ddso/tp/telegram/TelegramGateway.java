@@ -7,4 +7,6 @@ public interface TelegramGateway {
     List<TelegramIncomingMessage> fetchUpdates(long offset);
 
     void sendText(long chatId, String text);
+
+    default void registerCommands() {}
 }
