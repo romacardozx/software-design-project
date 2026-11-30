@@ -25,5 +25,8 @@ jobs:
         java-version: '25'
         cache: maven
 
+    - name: Clean stale Maven negative cache
+      run: find ~/.m2/repository -name '*.lastUpdated' -delete 2>/dev/null || true
+
     - name: Run tests
       run: mvn --batch-mode test
