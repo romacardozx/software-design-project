@@ -36,7 +36,7 @@ coverage: ## Tests + tabla JaCoCo + chequeo mínimo (>= 60% en service y model)
 	@$(RUNNER) coverage "Tests y cobertura (JaCoCo)" -- $(MVN) --batch-mode verify
 
 lint: ## Corre Checkstyle, PMD y SpotBugs
-	@$(RUNNER) lint "Análisis estático (Checkstyle, PMD, SpotBugs)" -- $(MVN) --batch-mode compile checkstyle:check pmd:check spotbugs:check
+	@$(RUNNER) lint "Análisis estático (Checkstyle, PMD, SpotBugs)" -- $(MVN) --batch-mode compile org.apache.maven.plugins:maven-checkstyle-plugin:check org.apache.maven.plugins:maven-pmd-plugin:check com.github.spotbugs:spotbugs-maven-plugin:check
 
 nullaway: ## Análisis de null-safety con NullAway (Error Prone)
 	@$(RUNNER) nullaway "Null-safety (NullAway)" -- $(MVN) --batch-mode -Pnullaway clean compile
