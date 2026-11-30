@@ -115,7 +115,7 @@ Asocia un tag **activo** del catálogo a una digitalización (idempotente).
 - **400 Bad Request** (tag dado de baja) · **404 Not Found** (pieza, digitalización o tag inexistente)
 
 ### `DELETE /pieces/{pieceId}/digitizations/{digitizationId}/tags/{tagId}`
-Quita un tag de una digitalización.
+Quita un tag de una digitalización (idempotente: si el tag no estaba asociado, responde 200 sin cambios).
 - **200 OK:** `DigitizationResponseDTO` · **404 Not Found**
 
 ---
