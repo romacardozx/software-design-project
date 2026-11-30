@@ -70,7 +70,7 @@ Estado: `[ ]` pendiente · `[~]` en curso · `[x]` hecha.
 
 | # | Tarea | Estado |
 |---|---|---|
-| 3.1 | Deploy en Render con PostgreSQL (`prod`). | [ ] |
+| 3.1 | Deploy en Render con PostgreSQL (`prod`). | [~] |
 | 3.2 | Carga batch desde CSV (`POST /admin/import`). | [ ] |
 | 3.3 | Etiquetado automático / OCR con servicio externo. | [ ] |
 | 3.4 | Combinar 3.2 + 3.3 (auto-etiquetado opcional durante la importación CSV). | [ ] |

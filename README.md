@@ -132,6 +132,20 @@ Los comandos habituales están en el [`Makefile`](Makefile) agrupados por catego
 - Los datos iniciales de ejemplo están en `src/main/resources/db/seed/V2__seed_initial_data.sql` (6 tags, 4 piezas, 5 digitalizaciones y asociaciones).
 - `local` (H2) y `docker-compose.yml` (PostgreSQL) aplican `migration` + `seed` automáticamente; `prod` por defecto solo aplica `migration` (configurable vía `SPRING_FLYWAY_LOCATIONS`, ver [`.env.example`](.env.example)).
 
+## Deploy en Render (PostgreSQL)
+
+El repo incluye [`render.yaml`](render.yaml) (Blueprint de Render) listo para desplegar la app con
+Docker + PostgreSQL 17 en el plan gratuito:
+
+1. En [Render](https://render.com) → **New → Blueprint** → conectar este repositorio (rama `main`).
+2. Render crea automáticamente la base `archivo-digital-db` y el servicio `archivo-digital`, vinculando
+   `DB_HOST`, `DB_PORT`, `DB_NAME`, usuario y contraseña vía `fromDatabase`, usando `PORT` dinámico
+   (`server.port=${PORT:8080}`) y límite de memoria `-XX:MaxRAMPercentage=70.0`.
+3. Opcional: para activar el bot de Telegram en Render, cargar `TELEGRAM_BOT_TOKEN` y cambiar
+   `TELEGRAM_BOT_ENABLED=true` en las variables de entorno del servicio.
+   *(Nota del plan Free: el servicio se duerme tras 15 min sin tráfico HTTP y pausa el polling del
+   bot hasta el próximo request; pegarle a `GET /tags` lo despierta en ~30–50 s).*
+
 ## CI (GitHub Actions)
 
 En cada PR y push a `main` o `develop` corren cuatro workflows independientes en `.github/workflows/`:
