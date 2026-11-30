@@ -1,13 +1,13 @@
 package ar.edu.unsam.ddso.tp.dto;
 
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
 
 class ArchiveStatsResponseDTOTest {
 
@@ -17,8 +17,7 @@ class ArchiveStatsResponseDTOTest {
         Map<String, Long> topTagsUsage = new LinkedHashMap<>();
         topTagsUsage.put("documento", 6L);
         topTagsUsage.put("fotografia", 4L);
-        ArchiveStatsResponseDTO response =
-                new ArchiveStatsResponseDTO(1, 1, 1, 1, 0, topTagsUsage);
+        ArchiveStatsResponseDTO response = new ArchiveStatsResponseDTO(1, 1, 1, 1, 0, topTagsUsage);
 
         // When
         topTagsUsage.put("grabado", 2L);

@@ -10,8 +10,7 @@ public record ArchiveStatsResponseDTO(
         long totalActiveTags,
         long piecesWithDigitizations,
         long piecesWithoutDigitizations,
-        Map<String, Long> topTagsUsage
-) {
+        Map<String, Long> topTagsUsage) {
 
     public ArchiveStatsResponseDTO {
         topTagsUsage = Collections.unmodifiableMap(new LinkedHashMap<>(topTagsUsage));

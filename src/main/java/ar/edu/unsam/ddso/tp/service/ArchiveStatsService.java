@@ -45,7 +45,10 @@ public class ArchiveStatsService {
             if (topTagsUsage.size() >= limit) {
                 break;
             }
-            if (row != null && row.length >= 2 && row[0] instanceof String tagName && row[1] instanceof Number count) {
+            if (row != null
+                    && row.length >= 2
+                    && row[0] instanceof String tagName
+                    && row[1] instanceof Number count) {
                 topTagsUsage.put(tagName, count.longValue());
             }
         }

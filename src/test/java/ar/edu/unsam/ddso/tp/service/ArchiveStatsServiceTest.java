@@ -1,5 +1,8 @@
 package ar.edu.unsam.ddso.tp.service;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.Mockito.when;
+
 import ar.edu.unsam.ddso.tp.dto.ArchiveStatsResponseDTO;
 import ar.edu.unsam.ddso.tp.repository.DigitizationRepository;
 import ar.edu.unsam.ddso.tp.repository.PieceRepository;
@@ -14,20 +17,14 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import java.util.ArrayList;
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.mockito.Mockito.when;
-
 @ExtendWith(MockitoExtension.class)
 class ArchiveStatsServiceTest {
 
-    @Mock
-    private PieceRepository pieceRepository;
+    @Mock private PieceRepository pieceRepository;
 
-    @Mock
-    private DigitizationRepository digitizationRepository;
+    @Mock private DigitizationRepository digitizationRepository;
 
-    @Mock
-    private TagRepository tagRepository;
+    @Mock private TagRepository tagRepository;
 
     @Test
     @DisplayName("getStats calculates archive statistics and aggregates top tags correctly")

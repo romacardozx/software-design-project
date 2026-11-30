@@ -12,4 +12,3 @@ public interface PieceRepository
     @Query("SELECT COUNT(DISTINCT p.id) FROM Piece p JOIN p.digitizations d")
     long countPiecesWithDigitizations();
 }
-
