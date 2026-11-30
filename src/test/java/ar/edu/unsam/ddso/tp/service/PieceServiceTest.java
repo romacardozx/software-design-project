@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import ar.edu.unsam.ddso.tp.dto.DigitizationCreateRequestDTO;
@@ -127,6 +128,7 @@ class PieceServiceTest {
         digitization.setId(10L);
         Tag tag = Tag.create("fotografia");
         tag.setId(3L);
+        when(pieceRepository.findById(1L)).thenReturn(Optional.of(piece));
         when(digitizationRepository.findByIdAndPieceId(10L, 1L))
                 .thenReturn(Optional.of(digitization));
         when(tagRepository.findById(3L)).thenReturn(Optional.of(tag));
@@ -149,6 +151,7 @@ class PieceServiceTest {
         Tag inactiveTag = Tag.create("obsoleto");
         inactiveTag.setId(4L);
         inactiveTag.deactivate();
+        when(pieceRepository.findById(1L)).thenReturn(Optional.of(piece));
         when(digitizationRepository.findByIdAndPieceId(10L, 1L))
                 .thenReturn(Optional.of(digitization));
         when(tagRepository.findById(4L)).thenReturn(Optional.of(inactiveTag));
@@ -167,6 +170,7 @@ class PieceServiceTest {
         Tag tag = Tag.create("fotografia");
         tag.setId(3L);
         digitization.addTag(tag);
+        when(pieceRepository.findById(1L)).thenReturn(Optional.of(piece));
         when(digitizationRepository.findByIdAndPieceId(10L, 1L))
                 .thenReturn(Optional.of(digitization));
         when(tagRepository.findById(3L)).thenReturn(Optional.of(tag));
@@ -177,6 +181,38 @@ class PieceServiceTest {
 
         // Then
         assertTrue(updated.tags().isEmpty());
+    }
+
+    @Test
+    void addTagToDigitizationThrowsPieceNotFoundWhenPieceIsMissing() {
+        // Given
+        when(pieceRepository.findById(999L)).thenReturn(Optional.empty());
+
+        // When
+        ResourceNotFoundException exception =
+                assertThrows(
+                        ResourceNotFoundException.class,
+                        () -> pieceService.addTagToDigitization(999L, 10L, 3L));
+
+        // Then
+        assertEquals("Piece not found with id: 999", exception.getMessage());
+        verifyNoInteractions(digitizationRepository, tagRepository);
+    }
+
+    @Test
+    void removeTagFromDigitizationThrowsPieceNotFoundWhenPieceIsMissing() {
+        // Given
+        when(pieceRepository.findById(999L)).thenReturn(Optional.empty());
+
+        // When
+        ResourceNotFoundException exception =
+                assertThrows(
+                        ResourceNotFoundException.class,
+                        () -> pieceService.removeTagFromDigitization(999L, 10L, 3L));
+
+        // Then
+        assertEquals("Piece not found with id: 999", exception.getMessage());
+        verifyNoInteractions(digitizationRepository, tagRepository);
     }
 
     @Test

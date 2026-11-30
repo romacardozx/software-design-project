@@ -77,6 +77,7 @@ public class PieceService {
     @Transactional
     public DigitizationResponseDTO addTagToDigitization(
             Long pieceId, Long digitizationId, Long tagId) {
+        findPieceOrThrow(pieceId);
         Digitization digitization = findDigitizationOrThrow(pieceId, digitizationId);
         Tag tag = findTagOrThrow(tagId);
         digitization.addTag(tag);
@@ -87,6 +88,7 @@ public class PieceService {
     @Transactional
     public DigitizationResponseDTO removeTagFromDigitization(
             Long pieceId, Long digitizationId, Long tagId) {
+        findPieceOrThrow(pieceId);
         Digitization digitization = findDigitizationOrThrow(pieceId, digitizationId);
         Tag tag = findTagOrThrow(tagId);
         digitization.removeTag(tag);
