@@ -35,6 +35,6 @@ services:
   - key: SPRING_FLYWAY_LOCATIONS
     value: classpath:db/migration,classpath:db/seed
   - key: TELEGRAM_BOT_ENABLED
-    value: 'false'
+    sync: false
   - key: TELEGRAM_BOT_TOKEN
     sync: false
