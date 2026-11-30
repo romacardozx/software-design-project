@@ -26,7 +26,7 @@ jobs:
         cache: maven
 
     - name: Checkstyle, PMD and SpotBugs
-      run: mvn --batch-mode compile checkstyle:check pmd:check spotbugs:check
+      run: mvn --batch-mode compile org.apache.maven.plugins:maven-checkstyle-plugin:check org.apache.maven.plugins:maven-pmd-plugin:check com.github.spotbugs:spotbugs-maven-plugin:check
 
     - uses: actions/setup-python@v5
       with:
