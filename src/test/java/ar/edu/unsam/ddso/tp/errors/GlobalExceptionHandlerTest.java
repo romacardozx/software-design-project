@@ -14,6 +14,7 @@ import ar.edu.unsam.ddso.tp.model.exceptions.InactiveTagException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpInputMessage;
+import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ProblemDetail;
@@ -24,6 +25,7 @@ import org.springframework.validation.BeanPropertyBindingResult;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 import java.net.URI;
 import java.util.List;
@@ -231,6 +233,25 @@ class GlobalExceptionHandlerTest {
                 ErrorCode.MALFORMED_REQUEST,
                 "Malformed request body",
                 "/pieces");
+    }
+
+    @Test
+    void handleNoResourceFoundReturns404InsteadOf500() {
+        // Given
+        MockHttpServletRequest rootRequest = new MockHttpServletRequest("GET", "/");
+        NoResourceFoundException exception = new NoResourceFoundException(HttpMethod.GET, "/", "/");
+
+        // When
+        ResponseEntity<ProblemDetail> response =
+                handler.handleNoResourceFound(exception, rootRequest);
+
+        // Then
+        assertProblemDetail(
+                response,
+                HttpStatus.NOT_FOUND,
+                ErrorCode.RESOURCE_NOT_FOUND,
+                "No endpoint found for GET /",
+                "/");
     }
 
     @Test

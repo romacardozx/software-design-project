@@ -18,6 +18,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 import java.util.List;
 
@@ -31,6 +32,18 @@ public class GlobalExceptionHandler {
             ResourceNotFoundException ex, HttpServletRequest request) {
         return ProblemDetailFactory.build(
                 ErrorCode.RESOURCE_NOT_FOUND, ex.getMessage(), "Resource not found", request);
+    }
+
+    @ExceptionHandler(NoResourceFoundException.class)
+    public ResponseEntity<ProblemDetail> handleNoResourceFound(
+            NoResourceFoundException ex, HttpServletRequest request) {
+        String uri = request.getRequestURI();
+        String detail =
+                uri != null && !uri.isBlank()
+                        ? "No endpoint found for " + ex.getHttpMethod() + " " + uri
+                        : null;
+        return ProblemDetailFactory.build(
+                ErrorCode.RESOURCE_NOT_FOUND, detail, "Endpoint not found", request);
     }
 
     @ExceptionHandler(DuplicateTagNameException.class)

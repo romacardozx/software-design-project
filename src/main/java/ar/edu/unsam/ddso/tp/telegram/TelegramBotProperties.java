@@ -7,11 +7,11 @@ public record TelegramBotProperties(
         boolean enabled, String token, String apiBaseUrl, int pageSize) {
 
     public TelegramBotProperties {
-        if (token == null) {
-            token = "";
-        }
+        token = token == null ? "" : token.trim();
         if (apiBaseUrl == null || apiBaseUrl.isBlank()) {
             apiBaseUrl = "https://api.telegram.org";
+        } else {
+            apiBaseUrl = apiBaseUrl.trim();
         }
         if (pageSize < 1) {
             pageSize = 5;

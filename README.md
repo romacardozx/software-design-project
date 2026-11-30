@@ -141,10 +141,11 @@ Docker + PostgreSQL 17 en el plan gratuito:
 2. Render crea automáticamente la base `archivo-digital-db` y el servicio `archivo-digital`, vinculando
    `DB_HOST`, `DB_PORT`, `DB_NAME`, usuario y contraseña vía `fromDatabase`, usando `PORT` dinámico
    (`server.port=${PORT:8080}`) y límite de memoria `-XX:MaxRAMPercentage=70.0`.
-3. Opcional: para activar el bot de Telegram en Render, cargar `TELEGRAM_BOT_TOKEN` y cambiar
-   `TELEGRAM_BOT_ENABLED=true` en las variables de entorno del servicio.
+3. El bot de Telegram viene habilitado en el Blueprint (`TELEGRAM_BOT_ENABLED=true`): solo hace falta
+   cargar `TELEGRAM_BOT_TOKEN` en las variables de entorno del servicio (o pasar `TELEGRAM_BOT_ENABLED=false`
+   si se desea desactivar).
    *(Nota del plan Free: el servicio se duerme tras 15 min sin tráfico HTTP y pausa el polling del
-   bot hasta el próximo request; pegarle a `GET /tags` lo despierta en ~30–50 s).*
+   bot hasta el próximo request; pegarle a `GET /health` lo despierta en ~30–50 s).*
 
 ## CI (GitHub Actions)
 
