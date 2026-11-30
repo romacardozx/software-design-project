@@ -56,7 +56,7 @@ Estado: `[ ]` pendiente · `[~]` en curso · `[x]` hecha.
 | 2.3 | Diagramas de secuencia de los flujos principales **marcando la capa** de cada clase. | [x] |
 | 2.4 | Revisar que los diagramas de clases y DB coincidan con el código final. | [x] |
 | 2.5 | Fix CI `Lint` en `main` (`//hello world` en `TpApplication.java`) + `check-added-large-files --maxkb=2048`. | [x] |
-| 2.6 | Estandarización de errores HTTP siguiendo **RFC 9457** centralizado en `errors/`. | [ ] |
+| 2.6 | Estandarización de errores HTTP siguiendo **RFC 9457** centralizado en `errors/`. | [x] |
 | 2.7 | Edición de piezas y digitalizaciones (`PUT`). | [ ] |
 | 2.8 | Robustez de búsqueda: ordenamiento configurable (`sort`) + tests reales de `PieceSpecifications` contra H2. | [ ] |
 | 2.9 | Mejoras del Bot de Telegram (`/pieza <id>`, `/recientes`, límite 4096 chars) + tests de scheduler. | [ ] |

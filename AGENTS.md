@@ -127,9 +127,10 @@ Todo bajo `ar.edu.unsam.ddso.tp`, organizado por capa (no por feature):
   - `model/enums` — enums del dominio.
   - `model/exceptions` — excepciones de **reglas de negocio del dominio** (ej. violar un
     invariante). Extienden `RuntimeException`.
-- `exception` — excepciones **de infraestructura/HTTP** (ej. "no encontrado") más el
-  `@RestControllerAdvice` (`GlobalExceptionHandler`) que las traduce a `ResponseEntity` con el
-  status HTTP correspondiente.
+- `errors` — manejo centralizado de errores HTTP siguiendo **RFC 9457** (`ProblemDetail`,
+  `application/problem+json`): `ErrorCode`, `FieldValidationError`, `ProblemDetailFactory`,
+  excepciones de infraestructura/HTTP (`ResourceNotFoundException`) y `@RestControllerAdvice`
+  (`GlobalExceptionHandler`).
 - `repository` — interfaces de acceso a datos. Ver patrón abajo.
 - `service` — orquestación: busca entidades, invoca las reglas de negocio del `model`, persiste,
   mapea a DTOs. Constructor injection siempre (no `@Autowired` en campos).
@@ -180,11 +181,12 @@ Patrón para poder tener datos de prueba sin depender de la base real:
 ## Excepciones y manejo de errores
 
 - Dos familias, no las mezclar:
-  - `model/exceptions`: violación de una regla de negocio (ej. `InvalidStateException`).
-  - `exception`: recurso no encontrado / errores de infraestructura (ej.
-    `ItemNotFoundException`), capturadas en `GlobalExceptionHandler`
-    (`@RestControllerAdvice`) que devuelve `Map.of("error", mensaje)` con el `HttpStatus` que
-    corresponda.
+  - `model/exceptions`: violación de una regla de negocio (ej. `DomainException`,
+    `InactiveTagException`, `DuplicateTagNameException`).
+  - `errors`: excepciones de recurso no encontrado / infraestructura (`ResourceNotFoundException`)
+    y manejo HTTP centralizado en `GlobalExceptionHandler` (`@RestControllerAdvice`) que devuelve
+    `ProblemDetail` según **RFC 9457** (`application/problem+json`) con `errorCode`, `timestamp` y
+    `fieldErrors` cuando corresponde.
 - Cada excepción de negocio lleva su propio constructor con el mensaje.
 
 ## Configuración

@@ -1,4 +1,4 @@
-package ar.edu.unsam.ddso.tp.exception;
+package ar.edu.unsam.ddso.tp.errors;
 
 public class ResourceNotFoundException extends RuntimeException {
 
