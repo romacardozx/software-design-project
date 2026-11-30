@@ -15,4 +15,11 @@ public interface TagRepository extends JpaRepository<Tag, Long> {
     boolean existsByName(String name);
 
     boolean existsByNameAndIdNot(String name, Long id);
+
+    long countByDeletedAtIsNull();
+
+    @org.springframework.data.jpa.repository.Query(
+            "SELECT t.name, COUNT(d.id) FROM Digitization d JOIN d.tags t "
+                    + "GROUP BY t.name ORDER BY COUNT(d.id) DESC")
+    List<Object[]> findTopTagUsage();
 }

@@ -3,21 +3,53 @@
 Base URL local: `http://localhost:8080`
 Formato: `application/json` (UTF-8).
 
-## Convención de errores
+## Convención de errores (RFC 9457)
 
-Todas las respuestas de error siguen el formato:
+Todas las respuestas de error siguen el estándar **RFC 9457 (Problem Details for HTTP APIs)** con
+`Content-Type: application/problem+json`:
 
 ```json
 {
-    "error": "Descripción del error"
+    "type": "urn:archivo-digital:error:tag-duplicate-name",
+    "title": "Duplicate Tag Name",
+    "status": 409,
+    "detail": "Tag already exists with name: fotografia",
+    "instance": "/admin/tags",
+    "errorCode": "TAG_DUPLICATE_NAME",
+    "timestamp": "2026-11-30T22:00:00Z"
 }
 ```
 
-| Código HTTP | Cuándo se devuelve |
-|---|---|
-| `400 Bad Request` | Error de validación de entrada, JSON mal formado, parámetro inválido o regla de negocio (`DomainException`, `InactiveTagException`). |
-| `404 Not Found` | Recurso inexistente (`ResourceNotFoundException`). |
-| `409 Conflict` | Conflicto de unicidad (`DuplicateTagNameException`, `DuplicateDigitizationUrlException`). |
+En errores de validación de entrada (`@Valid`), se incluye además el arreglo `fieldErrors`:
+
+```json
+{
+    "type": "urn:archivo-digital:error:validation-error",
+    "title": "Validation Error",
+    "status": 400,
+    "detail": "name: must not be blank; pieceDate: must not be null",
+    "instance": "/pieces",
+    "errorCode": "VALIDATION_ERROR",
+    "timestamp": "2026-11-30T22:00:00Z",
+    "fieldErrors": [
+        { "field": "name", "message": "must not be blank" },
+        { "field": "pieceDate", "message": "must not be null" }
+    ]
+}
+```
+
+| Código HTTP | `errorCode` | Cuándo se devuelve |
+|---|---|---|
+| `400 Bad Request` | `VALIDATION_ERROR` | Error de validación de DTOs (`@Valid`), incluye `fieldErrors`. |
+| `400 Bad Request` | `TAG_INACTIVE` | Intento de asociar un tag dado de baja lógica (`InactiveTagException`). |
+| `400 Bad Request` | `DOMAIN_RULE_VIOLATION` | Violación de una regla de negocio (`DomainException`). |
+| `400 Bad Request` | `INVALID_PARAMETER` | Parámetro con tipo o valor inválido (`IllegalArgumentException` / type mismatch). |
+| `400 Bad Request` | `MALFORMED_REQUEST` | JSON mal formado o cuerpo ilegible. |
+| `404 Not Found` | `RESOURCE_NOT_FOUND` | Recurso inexistente (`ResourceNotFoundException`). |
+| `409 Conflict` | `TAG_DUPLICATE_NAME` | Ya existe un tag con el mismo nombre (`DuplicateTagNameException`). |
+| `409 Conflict` | `DIGITIZATION_DUPLICATE_URL` | La pieza ya tiene una digitalización con esa URL (`DuplicateDigitizationUrlException`). |
+| `409 Conflict` | `RESOURCE_CONFLICT` | Otros conflictos de dominio (`ConflictDomainException`). |
+| `500 Internal Server Error` | `INTERNAL_ERROR` | Error inesperado (sin exponer detalles internos). |
 
 ---
 
@@ -115,7 +147,7 @@ Asocia un tag **activo** del catálogo a una digitalización (idempotente).
 - **400 Bad Request** (tag dado de baja) · **404 Not Found** (pieza, digitalización o tag inexistente)
 
 ### `DELETE /pieces/{pieceId}/digitizations/{digitizationId}/tags/{tagId}`
-Quita un tag de una digitalización.
+Quita un tag de una digitalización (idempotente: si el tag no estaba asociado, responde 200 sin cambios).
 - **200 OK:** `DigitizationResponseDTO` · **404 Not Found**
 
 ---

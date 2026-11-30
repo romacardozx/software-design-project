@@ -4,7 +4,7 @@ import ar.edu.unsam.ddso.tp.dto.DigitizationCreateRequestDTO;
 import ar.edu.unsam.ddso.tp.dto.DigitizationResponseDTO;
 import ar.edu.unsam.ddso.tp.dto.PieceCreateRequestDTO;
 import ar.edu.unsam.ddso.tp.dto.PieceResponseDTO;
-import ar.edu.unsam.ddso.tp.exception.ResourceNotFoundException;
+import ar.edu.unsam.ddso.tp.errors.ResourceNotFoundException;
 import ar.edu.unsam.ddso.tp.model.Digitization;
 import ar.edu.unsam.ddso.tp.model.Piece;
 import ar.edu.unsam.ddso.tp.model.Tag;
@@ -77,6 +77,7 @@ public class PieceService {
     @Transactional
     public DigitizationResponseDTO addTagToDigitization(
             Long pieceId, Long digitizationId, Long tagId) {
+        findPieceOrThrow(pieceId);
         Digitization digitization = findDigitizationOrThrow(pieceId, digitizationId);
         Tag tag = findTagOrThrow(tagId);
         digitization.addTag(tag);
@@ -87,6 +88,7 @@ public class PieceService {
     @Transactional
     public DigitizationResponseDTO removeTagFromDigitization(
             Long pieceId, Long digitizationId, Long tagId) {
+        findPieceOrThrow(pieceId);
         Digitization digitization = findDigitizationOrThrow(pieceId, digitizationId);
         Tag tag = findTagOrThrow(tagId);
         digitization.removeTag(tag);

@@ -1,0 +1,40 @@
+databases:
+- name: archivo-digital-db
+  plan: free
+  postgresMajorVersion: '17'
+
+services:
+- type: web
+  name: archivo-digital
+  runtime: docker
+  plan: free
+  healthCheckPath: /tags
+  envVars:
+  - key: SPRING_PROFILES_ACTIVE
+    value: prod
+  - key: DB_HOST
+    fromDatabase:
+      name: archivo-digital-db
+      property: host
+  - key: DB_PORT
+    fromDatabase:
+      name: archivo-digital-db
+      property: port
+  - key: DB_NAME
+    fromDatabase:
+      name: archivo-digital-db
+      property: database
+  - key: SPRING_DATASOURCE_USERNAME
+    fromDatabase:
+      name: archivo-digital-db
+      property: user
+  - key: SPRING_DATASOURCE_PASSWORD
+    fromDatabase:
+      name: archivo-digital-db
+      property: password
+  - key: SPRING_FLYWAY_LOCATIONS
+    value: classpath:db/migration,classpath:db/seed
+  - key: TELEGRAM_BOT_ENABLED
+    value: 'false'
+  - key: TELEGRAM_BOT_TOKEN
+    sync: false

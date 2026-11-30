@@ -25,6 +25,9 @@ jobs:
         java-version: '25'
         cache: maven
 
+    - name: Clean stale Maven negative cache
+      run: find ~/.m2/repository -name '*.lastUpdated' -delete 2>/dev/null || true
+
     # `verify` corre los tests con el agente de JaCoCo, genera el reporte y falla si
     # service/model no llegan al minimo de cobertura definido en el pom.xml.
     - name: Run tests with coverage check

@@ -28,19 +28,19 @@ repos:
   hooks:
   - id: checkstyle
     name: Checkstyle
-    entry: python scripts/mvnw-jdk25.py checkstyle:check
+    entry: python scripts/mvnw-jdk25.py org.apache.maven.plugins:maven-checkstyle-plugin:check
     language: python
     types: [java]
     pass_filenames: false
   - id: pmd
     name: PMD
-    entry: python scripts/mvnw-jdk25.py pmd:check
+    entry: python scripts/mvnw-jdk25.py org.apache.maven.plugins:maven-pmd-plugin:check
     language: python
     types: [java]
     pass_filenames: false
   - id: spotbugs
     name: SpotBugs
-    entry: python scripts/mvnw-jdk25.py compile spotbugs:check
+    entry: python scripts/mvnw-jdk25.py compile com.github.spotbugs:spotbugs-maven-plugin:check
     language: python
     types: [java]
     pass_filenames: false

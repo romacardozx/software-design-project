@@ -87,4 +87,23 @@ class DigitizationTest {
         // Then
         assertTrue(digitization.getTags().isEmpty());
     }
+
+    @Test
+    void removeTagDoesNothingWhenTagIsNotAssociated() {
+        // Given
+        Piece piece = Piece.create("Foto", null, LocalDate.of(1983, 12, 10));
+        Digitization digitization = Digitization.create(piece, "https://example.org/1.jpg", "Foto");
+        Tag associatedTag = Tag.create("fotografia");
+        associatedTag.setId(1L);
+        Tag otherTag = Tag.create("audio");
+        otherTag.setId(2L);
+        digitization.addTag(associatedTag);
+
+        // When
+        digitization.removeTag(otherTag);
+
+        // Then
+        assertEquals(1, digitization.getTags().size());
+        assertTrue(digitization.getTags().contains(associatedTag));
+    }
 }
