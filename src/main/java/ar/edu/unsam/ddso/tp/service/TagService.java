@@ -2,7 +2,7 @@ package ar.edu.unsam.ddso.tp.service;
 
 import ar.edu.unsam.ddso.tp.dto.TagRequestDTO;
 import ar.edu.unsam.ddso.tp.dto.TagResponseDTO;
-import ar.edu.unsam.ddso.tp.exception.ResourceNotFoundException;
+import ar.edu.unsam.ddso.tp.errors.ResourceNotFoundException;
 import ar.edu.unsam.ddso.tp.model.Tag;
 import ar.edu.unsam.ddso.tp.model.exceptions.DuplicateTagNameException;
 import ar.edu.unsam.ddso.tp.repository.TagRepository;
