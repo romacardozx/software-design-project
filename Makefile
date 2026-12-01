@@ -8,7 +8,7 @@ RUNNER  := ./scripts/run-step.sh
 
 .DEFAULT_GOAL := help
 .PHONY: help run run-prod build package clean test coverage lint nullaway check format \
-        docker-up docker-down docker-db docker-logs docker-clean setup doctor
+        api-curl docker-up docker-down docker-db docker-logs docker-clean setup doctor
 
 ##@ Aplicación
 
@@ -17,6 +17,9 @@ run: ## Levanta la app en local (H2 + Flyway + seed; ej: make run PROFILE=prod)
 
 run-prod: ## Levanta la app con perfil prod (requiere PostgreSQL activo)
 	@$(MAKE) --no-print-directory run PROFILE=prod
+
+api-curl: ## Menú interactivo para probar las APIs (ej: make api-curl API_URL=https://...)
+	@python3 ./scripts/api-demo.py $(API_URL) $(ARGS)
 
 build: ## Compila el proyecto sin correr tests
 	@$(RUNNER) build "Compilación" -- $(MVN) --batch-mode compile
