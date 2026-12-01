@@ -45,6 +45,10 @@ public class TelegramBotService {
             return helpText();
         }
         if (lower.startsWith("/tags")) {
+            String args = extractCommandArguments(trimmed);
+            if (!args.isEmpty()) {
+                return executeTagShortcutSearch(args);
+            }
             return formatActiveTags();
         }
         if (lower.startsWith("/buscar") || lower.startsWith("/search")) {
@@ -57,10 +61,41 @@ public class TelegramBotService {
     private String formatActiveTags() {
         List<TagResponseDTO> tags = tagService.listActive();
         if (tags.isEmpty()) {
-            return "No hay tags activos en el catalogo.";
+            return "🏷️ No hay tags activos en el catálogo.";
         }
-        String names = tags.stream().map(TagResponseDTO::name).collect(Collectors.joining(", "));
-        return "Tags activos (" + tags.size() + "):\n" + names;
+        StringBuilder sb = new StringBuilder();
+        sb.append("🏷️ Tags activos (").append(tags.size()).append("):\n");
+        for (TagResponseDTO tag : tags) {
+            sb.append("• ").append(tag.name()).append("\n");
+        }
+        String firstTag = tags.getFirst().name();
+        sb.append("\n💡 Cómo buscar por tag:\n")
+                .append("• /buscar tag:")
+                .append(firstTag)
+                .append("\n• /buscar #")
+                .append(firstTag)
+                .append("\n• /tags ")
+                .append(firstTag);
+        if (tags.size() >= 2) {
+            String secondTag = tags.get(1).name();
+            sb.append("\n• /buscar tag:")
+                    .append(firstTag)
+                    .append(",")
+                    .append(secondTag)
+                    .append(" (exige ambos)");
+        }
+        return sb.toString();
+    }
+
+    private String executeTagShortcutSearch(String rawTags) {
+        List<String> normalizedTokens = new ArrayList<>();
+        for (String token : rawTags.trim().split("\\s+")) {
+            String clean = token.startsWith("#") ? token.substring(1) : token;
+            if (!clean.isEmpty()) {
+                normalizedTokens.add("tag:" + clean);
+            }
+        }
+        return executeSearch(String.join(" ", normalizedTokens));
     }
 
     private String executeSearch(String rawArgs) {
@@ -71,8 +106,8 @@ public class TelegramBotService {
                             parsed.criteria(), parsed.page(), properties.pageSize());
             return formatSearchResults(result);
         } catch (DomainException | DateTimeParseException ex) {
-            String detail = ex.getMessage() != null ? ex.getMessage() : "parametros invalidos";
-            return "Error en la busqueda: " + detail + "\n\n" + helpText();
+            String detail = ex.getMessage() != null ? ex.getMessage() : "parámetros inválidos";
+            return "⚠️ Error en la búsqueda: " + detail + "\n\n" + helpText();
         }
     }
 
@@ -95,6 +130,10 @@ public class TelegramBotService {
             String lower = token.toLowerCase(Locale.ROOT);
             if (lower.startsWith("tag:")) {
                 addCommaSeparated(tags, token.substring(4));
+            } else if (lower.startsWith("tags:")) {
+                addCommaSeparated(tags, token.substring(5));
+            } else if (token.startsWith("#") && token.length() > 1) {
+                addCommaSeparated(tags, token.substring(1));
             } else if (lower.startsWith("desde:")) {
                 fromDate = LocalDate.parse(token.substring(6));
             } else if (lower.startsWith("hasta:")) {
@@ -143,31 +182,32 @@ public class TelegramBotService {
 
     private String formatSearchResults(PageResponseDTO<PieceResponseDTO> page) {
         if (page.content().isEmpty()) {
-            return "No se encontraron piezas para esa busqueda.";
+            return "🔍 No se encontraron piezas para esa búsqueda.\n"
+                    + "Probá con /tags para ver los tags disponibles o /buscar para listar todo.";
         }
 
         StringBuilder sb = new StringBuilder();
         int displayPage = page.page() + 1;
-        sb.append("Resultados (")
+        sb.append("📂 Resultados (")
                 .append(page.totalElements())
-                .append(") - Pagina ")
+                .append(") · Página ")
                 .append(displayPage)
                 .append("/")
                 .append(page.totalPages())
-                .append(":\n\n");
+                .append("\n\n");
 
         for (PieceResponseDTO piece : page.content()) {
             appendPiece(sb, piece);
         }
 
         if (displayPage < page.totalPages()) {
-            sb.append("Siguiente pagina: agrega pag:").append(displayPage + 1);
+            sb.append("➡️ Siguiente página: agregá pag:").append(displayPage + 1);
         }
         return sb.toString().trim();
     }
 
     private void appendPiece(StringBuilder sb, PieceResponseDTO piece) {
-        sb.append("#")
+        sb.append("📄 #")
                 .append(piece.id())
                 .append(" ")
                 .append(piece.name())
@@ -178,13 +218,13 @@ public class TelegramBotService {
             sb.append("  ").append(piece.description()).append("\n");
         }
         for (DigitizationResponseDTO dig : piece.digitizations()) {
-            sb.append("  - ").append(dig.description()).append(": ").append(dig.url());
+            sb.append("  📎 ").append(dig.description()).append(": ").append(dig.url());
             if (!dig.tags().isEmpty()) {
                 String tagList =
                         dig.tags().stream()
                                 .map(TagResponseDTO::name)
                                 .collect(Collectors.joining(", "));
-                sb.append(" [").append(tagList).append("]");
+                sb.append("\n     🏷️ ").append(tagList);
             }
             sb.append("\n");
         }
@@ -198,15 +238,33 @@ public class TelegramBotService {
 
     private String helpText() {
         return """
-        Archivo Digital - Bot de busqueda
+        📂 Archivo Digital — Bot de búsqueda
 
-        Comandos:
-        /buscar <texto> [tag:a,b] [desc:texto] [desde:AAAA-MM-DD] [hasta:AAAA-MM-DD] [pag:N]
-        /tags - Lista los tags activos del catalogo
-        /help - Muestra esta ayuda
+        Buscá piezas escribiendo texto libre o combinando filtros opcionales:
 
-        Ejemplo:
-        /buscar marcha tag:fotografia,audio desde:1980-01-01\
+        📌 Comandos
+        • /buscar — Lista las piezas (sin filtros trae las más recientes)
+        • /tags — Muestra los tags disponibles del catálogo
+        • /help — Muestra esta ayuda
+
+        🏷️ Cómo buscar por tags
+        • Un tag: /buscar tag:fotografia  (o  #fotografia)
+        • Varios tags (exige todos): /buscar tag:fotografia,audio
+        • Atajo directo: /tags fotografia
+
+        🎛️ Otros filtros para /buscar
+        • <texto> — busca en el nombre (ej: /buscar marcha)
+        • desc:texto — busca en la descripción
+        • desde:AAAA-MM-DD — fecha desde
+        • hasta:AAAA-MM-DD — fecha hasta
+        • pag:N — número de página (ej: pag:2)
+
+        💡 Ejemplos listos para probar
+        • /buscar
+        • /buscar marcha
+        • /buscar tag:fotografia
+        • /buscar marcha tag:fotografia,audio desde:1980-01-01
+        • /buscar pag:2\
         """;
     }
 

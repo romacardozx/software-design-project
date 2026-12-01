@@ -24,9 +24,13 @@ public final class TelegramRestGateway implements TelegramGateway {
     private static final String TRUNCATED_SUFFIX = "\n\n... (mensaje truncado)";
     private static final List<Map<String, String>> BOT_COMMANDS =
             List.of(
-                    Map.of("command", "buscar", "description", "Buscar piezas del archivo"),
-                    Map.of("command", "tags", "description", "Listar tags activos del catalogo"),
-                    Map.of("command", "help", "description", "Mostrar ayuda y ejemplos"));
+                    Map.of(
+                            "command",
+                            "buscar",
+                            "description",
+                            "Buscar piezas (texto, #tag, fechas)"),
+                    Map.of("command", "tags", "description", "Ver tags activos o buscar por tag"),
+                    Map.of("command", "help", "description", "Ver ayuda y ejemplos de uso"));
 
     private final RestClient restClient;
 
