@@ -110,6 +110,7 @@ Los comandos habituales están en el [`Makefile`](Makefile) agrupados por catego
 |---|---|
 | `make run` | Levanta la app con el perfil `local` (H2 in-memory, consola en `http://localhost:8080/h2-console`) |
 | `make run-prod` | Levanta la app con el perfil `prod` (PostgreSQL, configurable por variables de entorno) |
+| `make api-curl` | Menú interactivo en terminal para probar todos los endpoints y recorridos demo (`API_URL=https://...` o en `.env`) |
 | `make docker-up` | Levanta PostgreSQL + la app compilada con Docker Compose |
 | `make docker-db` | Levanta solo PostgreSQL en Docker (útil para correr la app desde el IDE con `PROFILE=prod`) |
 | `make docker-logs` | Muestra los logs en vivo de Docker Compose |
