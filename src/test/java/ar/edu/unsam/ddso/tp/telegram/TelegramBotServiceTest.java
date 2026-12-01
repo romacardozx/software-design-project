@@ -42,17 +42,19 @@ class TelegramBotServiceTest {
     }
 
     @Test
-    void helpCommandReturnsUsageInstructions() {
+    void helpCommandReturnsUsageInstructionsAndTagGuide() {
         // When
         String reply = botService.handleMessage("/help");
 
         // Then
         assertTrue(reply.contains("/buscar"));
         assertTrue(reply.contains("/tags"));
+        assertTrue(reply.contains("tag:fotografia"));
+        assertTrue(reply.contains("#fotografia"));
     }
 
     @Test
-    void tagsCommandListsActiveTags() {
+    void tagsCommandListsActiveTagsWithUsageExamples() {
         // Given
         Instant now = Instant.now();
         when(tagService.listActive())
@@ -65,7 +67,44 @@ class TelegramBotServiceTest {
         String reply = botService.handleMessage("/tags");
 
         // Then
-        assertTrue(reply.contains("audio, fotografia"));
+        assertTrue(reply.contains("• audio"));
+        assertTrue(reply.contains("• fotografia"));
+        assertTrue(reply.contains("/buscar tag:audio"));
+        assertTrue(reply.contains("/buscar tag:audio,fotografia"));
+    }
+
+    @Test
+    void tagsCommandWithArgumentsSearchesByThoseTags() {
+        // Given
+        when(pieceSearchService.search(any(), eq(0), eq(5)))
+                .thenReturn(new PageResponseDTO<>(List.of(), 0, 5, 0, 0));
+
+        // When
+        String reply = botService.handleMessage("/tags fotografia #audio");
+
+        // Then
+        ArgumentCaptor<PieceSearchCriteriaDTO> captor =
+                ArgumentCaptor.forClass(PieceSearchCriteriaDTO.class);
+        verify(pieceSearchService).search(captor.capture(), eq(0), eq(5));
+        assertEquals(List.of("fotografia", "audio"), captor.getValue().tags());
+        assertTrue(reply.contains("No se encontraron piezas"));
+    }
+
+    @Test
+    void buscarSupportsHashtagAndPluralTagsShortcuts() {
+        // Given
+        when(pieceSearchService.search(any(), eq(0), eq(5)))
+                .thenReturn(new PageResponseDTO<>(List.of(), 0, 5, 0, 0));
+
+        // When
+        botService.handleMessage("/buscar marcha #fotografia tags:audio,prensa");
+
+        // Then
+        ArgumentCaptor<PieceSearchCriteriaDTO> captor =
+                ArgumentCaptor.forClass(PieceSearchCriteriaDTO.class);
+        verify(pieceSearchService).search(captor.capture(), eq(0), eq(5));
+        assertEquals("marcha", captor.getValue().name());
+        assertEquals(List.of("fotografia", "audio", "prensa"), captor.getValue().tags());
     }
 
     @Test
@@ -113,6 +152,6 @@ class TelegramBotServiceTest {
         String reply = botService.handleMessage("/buscar desde:no-es-fecha");
 
         // Then
-        assertTrue(reply.startsWith("Error en la busqueda:"));
+        assertTrue(reply.contains("Error en la búsqueda:"));
     }
 }
